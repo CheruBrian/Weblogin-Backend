@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<h1>Welcome back</h1>
+<p class="subtle">Log in to continue to your account.</p>
+<form method="post" novalidate>
+  {% csrf_token %} {{ form.non_field_errors }} {% for field in form %}
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {{ field }}{{ field.errors }} {% endfor %}
+  <button type="submit">Log in</button>
+</form>
+<p class="footer-text">
+  New here? <a href="{% url 'signup' %}">Create an account</a>
+</p>
+<p class="footer-text">
+  <a href="{% url 'password_reset' %}">Forgot your password?</a>
+</p>
+{% endblock %}
